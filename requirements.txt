@@ -1,0 +1,10 @@
+numpy
+matplotlib
+pandas
+scipy
+scikit-image
+opencv-python
+tqdm
+japanize-matplotlib
+git+https://github.com/haiken-hub/ScalingFractalTools.git
+
