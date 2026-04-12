@@ -378,8 +378,8 @@ def run_gaussian_demo(result_root: Path, output_dir: Path, *, show_plot: bool = 
 
 
 def run_real_image_demo(repo_root: Path, output_dir: Path, *, show_plot: bool = False) -> None:
-    """RealSutureImages の代表画像でスケールレンジ PDF を保存。"""
-    img_path2 = str(repo_root / "RealSutureImages" / "2716.png")
+    """AllLambda_PNG の代表画像（FDMesure の RealSuture 入力と同じセット）でスケールレンジ PDF を保存。"""
+    img_path2 = str(repo_root / "AllLambda_PNG" / "2469.png")
     list_suture_path2 = SFT.box_scaler_preview(img_path2, base=1.2)
     ranges = [(0, 20), (0, 30), (20, 30)]
     fig, results = user_defined_unique_multiple_ranges(

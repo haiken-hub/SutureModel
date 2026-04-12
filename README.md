@@ -35,7 +35,7 @@ python src/scripts/Figure2and3.py
 ```bash
 python src/scripts/MesurementCriteria.py              # 全モデル一括（batch）
 python src/scripts/MesurementCriteria.py gaussian      # Gaussian カーネルデモのみ
-python src/scripts/MesurementCriteria.py real         # 実縫合画像（2716.png）デモのみ
+python src/scripts/MesurementCriteria.py real         # 実縫合画像（AllLambda_PNG/2469.png）デモのみ
 python src/scripts/MesurementCriteria.py all          # gaussian → real → batch の順
 ```
 
