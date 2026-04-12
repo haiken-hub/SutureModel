@@ -26,9 +26,9 @@ import pandas as pd
 # 結果保存用のベースディレクトリ
 BASE_DIR = Path(__file__).resolve().parent
 RESULT_ROOT = BASE_DIR / "Result"
-KERNEL_ROOT = RESULT_ROOT / "Kernel設計"
-PARAM_ROOT = RESULT_ROOT / "Parameter設計"
-DUAL_ROOT = RESULT_ROOT / "DualStage設計"
+KERNEL_ROOT = RESULT_ROOT / "KernelDesign"
+PARAM_ROOT = RESULT_ROOT / "ParameterDesign"
+DUAL_ROOT = RESULT_ROOT / "DualStageDesign"
 os.makedirs(RESULT_ROOT, exist_ok=True)
 os.makedirs(KERNEL_ROOT, exist_ok=True)
 os.makedirs(PARAM_ROOT, exist_ok=True)

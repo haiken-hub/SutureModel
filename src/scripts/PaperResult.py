@@ -66,4 +66,4 @@ plt.tight_layout()
 # グラフの保存（画面には表示しない）
 fig_dir = RESULT_ROOT / "SutureFractal_PaperFigure"
 os.makedirs(fig_dir, exist_ok=True)
-plt.savefig(fig_dir / '2025_PaperResult.pdf')
+plt.savefig(fig_dir / "PaperResult.pdf")

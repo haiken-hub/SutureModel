@@ -3,7 +3,7 @@
 
 前提: ImageSave.py で各 SkeletonizeImage が生成済み、
       FDMesure.py で Result/AllLambda_PNG_skeleton/ が生成済みであること。
-出力: Result/SutureFractal_PaperFigure/2025_PerModelFigure.pdf
+出力: Result/SutureFractal_PaperFigure/PerModelFigure.pdf
 """
 from pathlib import Path
 
@@ -14,9 +14,9 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent
 RESULT_ROOT = BASE_DIR / "Result"
-KERNEL_ROOT = RESULT_ROOT / "Kernel設計"
-PARAM_ROOT = RESULT_ROOT / "Parameter設計"
-DUAL_ROOT = RESULT_ROOT / "DualStage設計"
+KERNEL_ROOT = RESULT_ROOT / "KernelDesign"
+PARAM_ROOT = RESULT_ROOT / "ParameterDesign"
+DUAL_ROOT = RESULT_ROOT / "DualStageDesign"
 
 
 def _to_gray_for_display(img):
@@ -66,7 +66,7 @@ def main() -> None:
         ax.set_title(titles[i], fontsize=10)
         ax.axis("off")
     plt.tight_layout()
-    out_path = fig_root / "2025_PerModelFigure.pdf"
+    out_path = fig_root / "PerModelFigure.pdf"
     plt.savefig(out_path, bbox_inches="tight")
     plt.close("all")
     print(f"保存しました: {out_path}")

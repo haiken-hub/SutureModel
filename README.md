@@ -17,18 +17,18 @@ pip install -r requirements.txt
 | 目的 | コマンド |
 |------|----------|
 | モデル一括実行 | `python src/scripts/run_all_models.py` |
-| 論文 Figure 2/3（カーネル・パラメータ場） | `python src/scripts/Figure2and3.py` |
+| 論文 Figure 2/3（カーネル・パラメータ場） | `python src/scripts/KernelAndParameterShape.py` |
 | 測定基準図（スケルトン化・スケールレンジ） | `python src/scripts/MesurementCriteria.py`（既定は全モデル一括） |
 
 ### Figure 2 / 3
 
 ```bash
-python src/scripts/Figure2and3.py
+python src/scripts/KernelAndParameterShape.py
 ```
 
-- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `20260412_fig23_`）
+- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `kp_`）
 - 元ノートブック: [Notebooks/20260412_Figure2and3.ipynb](Notebooks/20260412_Figure2and3.ipynb)
-- 補助 PNG 用の任意入力: `Result/DualStage設計/.../Sin_List.npy`、`Result/Kernel設計/Gaussian_Kernel/Kernel_result_Gaussian.npy`（無い場合は該当出力をスキップ）
+- 補助 PNG 用の任意入力: `Result/DualStageDesign/.../Sin_List.npy`、`Result/KernelDesign/Gaussian_Kernel/Kernel_result_Gaussian.npy`（無い場合は該当出力をスキップ）
 
 ### 測定基準（MesurementCriteria）
 
@@ -39,7 +39,7 @@ python src/scripts/MesurementCriteria.py real         # 実縫合画像（AllLam
 python src/scripts/MesurementCriteria.py all          # gaussian → real → batch の順
 ```
 
-- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `20260412_mc_`）。各モデルごとの PDF のみ（全モデル結合 PDF は出力しません）
+- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `mc_`）。各モデルごとの PDF のみ（全モデル結合 PDF は出力しません）
 - 元ノートブック: [Notebooks/20260412_MesurementCriteria.ipynb](Notebooks/20260412_MesurementCriteria.ipynb)
 - 一括処理は `Result/<カテゴリ>/<モデル>/LowImage/` と `SkeletonizeImage/` の PNG を参照します。無い組はスキップされます。
 
@@ -62,19 +62,19 @@ python src/scripts/MesurementCriteria.py all          # gaussian → real → ba
 **パイプライン**
 
 - `run_all_models.py`
-- `DualStage設計_GivenPattern.py`, `DualStage設計_TimeDependentKernel.py`
-- `Kernel設計_Step.py`, `Kernel設計_Gausian.py`, `Kernel設計_MexicanHat.py`
-- `Parameter設計_ABS.py`, `Parameter設計_Sin.py`, `Parameter設計_LowPass.py`
+- `DualStageDesign_GivenPattern.py`, `DualStageDesign_TimeDependentKernel.py`
+- `KernelDesign_Step.py`, `KernelDesign_Gausian.py`, `KernelDesign_MexicanHat.py`
+- `ParameterDesign_ABS.py`, `ParameterDesign_Sin.py`, `ParameterDesign_LowPass.py`
 - `NewAllenCahn.py`, `EquivalenceTest.py`, `FDMesure.py`
 
 **論文・測定用**
 
-- `Figure2and3.py` — Figure 2/3 相当の PNG/PDF
+- `KernelAndParameterShape.py` — Figure 2/3 相当の PNG/PDF
 - `MesurementCriteria.py` — スケルトン化・スケールレンジの PDF
 
 **その他**
 
-- `ImageSave.py`, `ShowImage.py`, `PerModelFigure.py` など
+- `ImageSave.py`, `PaperResult.py`, `PerModelFigure.py` など
 
 ## ログ
 

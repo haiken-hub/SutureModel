@@ -2,11 +2,11 @@
 
 元ノートブック: Notebooks/20260412_Figure2and3.ipynb
 
-出力先: Result/SutureFractal_PaperFigure/（接頭辞 20260412_fig23_）
+出力先: Result/SutureFractal_PaperFigure/（接頭辞 kp_）
 
 入力 .npy（任意）:
-  Result/DualStage設計/GivenPattern_DualStage/Sin_List.npy
-  Result/Kernel設計/Gaussian_Kernel/Kernel_result_Gaussian.npy
+  Result/DualStageDesign/GivenPattern_DualStage/Sin_List.npy
+  Result/KernelDesign/Gaussian_Kernel/Kernel_result_Gaussian.npy
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def main() -> None:
     plt.xlabel("$x$")
     plt.title("Step Kernel")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_step_profile.png",
+        output_dir / "kp_kernel_step_profile.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -48,7 +48,7 @@ def main() -> None:
     plt.imshow(kernel_step)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_step_heatmap.png",
+        output_dir / "kp_kernel_step_heatmap.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -73,7 +73,7 @@ def main() -> None:
     plt.xlabel("$x$")
     plt.title("Gaussian Kernel")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_gaussian_profile.png",
+        output_dir / "kp_kernel_gaussian_profile.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -99,7 +99,7 @@ def main() -> None:
     plt.xlabel("$x$")
     plt.title("Mexican Hat Kernel")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_mexican_hat_profile.png",
+        output_dir / "kp_kernel_mexican_hat_profile.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -109,7 +109,7 @@ def main() -> None:
     plt.imshow(k_phys_M)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_mexican_hat_heatmap.png",
+        output_dir / "kp_kernel_mexican_hat_heatmap.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -133,7 +133,7 @@ def main() -> None:
     plt.legend(["First Stage", "Second Stage"])
     plt.title("Dual Stage Kernel")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_dual_stage_profile.png",
+        output_dir / "kp_kernel_dual_stage_profile.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -150,7 +150,7 @@ def main() -> None:
     plt.imshow(f_base_abs)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_parameter_abs.png",
+        output_dir / "kp_parameter_abs.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -165,7 +165,7 @@ def main() -> None:
     plt.imshow(f_base_sin)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_parameter_sin.png",
+        output_dir / "kp_parameter_sin.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -190,7 +190,7 @@ def main() -> None:
     plt.imshow(lp_noise)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_parameter_lowpass.png",
+        output_dir / "kp_parameter_lowpass.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -198,10 +198,10 @@ def main() -> None:
 
     # --- .npy からの補助画像（ファイルが無い場合はスキップ） ---
     sin_list_path = (
-        repo_root / "Result" / "DualStage設計" / "GivenPattern_DualStage" / "Sin_List.npy"
+        repo_root / "Result" / "DualStageDesign" / "GivenPattern_DualStage" / "Sin_List.npy"
     )
     gaussian_npy_path = (
-        repo_root / "Result" / "Kernel設計" / "Gaussian_Kernel" / "Kernel_result_Gaussian.npy"
+        repo_root / "Result" / "KernelDesign" / "Gaussian_Kernel" / "Kernel_result_Gaussian.npy"
     )
 
     if sin_list_path.is_file():
@@ -210,7 +210,7 @@ def main() -> None:
         plt.imshow(import_dir[0])
         plt.axis("off")
         plt.savefig(
-            output_dir / "20260412_fig23_dualstage_given_pattern_sin.png",
+            output_dir / "kp_dualstage_given_pattern_sin.png",
             bbox_inches="tight",
             pad_inches=0,
         )
@@ -224,7 +224,7 @@ def main() -> None:
         plt.imshow(import_dir[0][14])
         plt.axis("off")
         plt.savefig(
-            output_dir / "20260412_fig23_dualstage_gaussian_kernel_timeslice.png",
+            output_dir / "kp_dualstage_gaussian_kernel_timeslice.png",
             bbox_inches="tight",
             pad_inches=0,
         )
@@ -243,7 +243,7 @@ def main() -> None:
     plt.imshow(k_phys_2d)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_kernel_gaussian_heatmap.png",
+        output_dir / "kp_kernel_gaussian_heatmap.png",
         bbox_inches="tight",
         pad_inches=0,
     )
@@ -259,22 +259,22 @@ def main() -> None:
     plt.imshow(k_phys_d2)
     plt.axis("off")
     plt.savefig(
-        output_dir / "20260412_fig23_dualstage_second_stage_kernel.png",
+        output_dir / "kp_dualstage_second_stage_kernel.png",
         bbox_inches="tight",
         pad_inches=0,
     )
     plt.close()
 
-    parameter_abs = output_dir / "20260412_fig23_parameter_abs.png"
-    parameter_sin = output_dir / "20260412_fig23_parameter_sin.png"
-    parameter_lowpass = output_dir / "20260412_fig23_parameter_lowpass.png"
+    parameter_abs = output_dir / "kp_parameter_abs.png"
+    parameter_sin = output_dir / "kp_parameter_sin.png"
+    parameter_lowpass = output_dir / "kp_parameter_lowpass.png"
 
     # --- Figure 2: 4 カーネル断面 PDF ---
     profile_paths = [
-        output_dir / "20260412_fig23_kernel_step_profile.png",
-        output_dir / "20260412_fig23_kernel_gaussian_profile.png",
-        output_dir / "20260412_fig23_kernel_mexican_hat_profile.png",
-        output_dir / "20260412_fig23_kernel_dual_stage_profile.png",
+        output_dir / "kp_kernel_step_profile.png",
+        output_dir / "kp_kernel_gaussian_profile.png",
+        output_dir / "kp_kernel_mexican_hat_profile.png",
+        output_dir / "kp_kernel_dual_stage_profile.png",
     ]
     fig, axes = plt.subplots(1, 4, figsize=(16, 4))
     for i in range(4):
@@ -283,7 +283,7 @@ def main() -> None:
         axes[i].axis("off")
     plt.tight_layout()
     plt.savefig(
-        output_dir / "20260412_fig23_figure2_kernel_profiles.pdf",
+        output_dir / "kp_figure2_kernel_profiles.pdf",
         bbox_inches="tight",
         pad_inches=0,
         dpi=300,
@@ -302,7 +302,7 @@ def main() -> None:
         axes[i].axis("off")
     plt.tight_layout()
     plt.savefig(
-        output_dir / "20260412_fig23_figure3_parameter_fields.pdf",
+        output_dir / "kp_figure3_parameter_fields.pdf",
         bbox_inches="tight",
         pad_inches=0,
         dpi=300,

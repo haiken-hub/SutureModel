@@ -1,4 +1,4 @@
-# Converted from notebook: 20251120_DualStage設計_TimeDependentKernel.ipynb
+# Converted from notebook: Notebooks/DualStageDesign_GivenPattern.ipynb
 # Kernel: python3 - .venv
 
 
@@ -13,12 +13,9 @@ import os
 # 結果保存用のベースディレクトリ
 BASE_DIR = Path(__file__).resolve().parent
 RESULT_ROOT = BASE_DIR / "Result"
-KERNEL_ROOT = RESULT_ROOT / "Kernel設計"
-DUAL_ROOT = RESULT_ROOT / "DualStage設計"
-os.makedirs(KERNEL_ROOT, exist_ok=True)
+DUAL_ROOT = RESULT_ROOT / "DualStageDesign"
 os.makedirs(DUAL_ROOT, exist_ok=True)
 
-# In[3]:
 # 全サンプル数（AllLambda_PNG の PNG 枚数）
 ALL_SAMPLES = len(list((BASE_DIR / "AllLambda_PNG").glob("*.png")))
 if ALL_SAMPLES <= 0:
@@ -37,17 +34,37 @@ NUM_SAMPLES = ALL_SAMPLES if MAX_SAMPLES <= 0 else min(ALL_SAMPLES, MAX_SAMPLES)
 if MAX_SAMPLES > 0:
     print(f"[INFO] サンプル数を上限 {MAX_SAMPLES} にカットします（All={ALL_SAMPLES}, Use={NUM_SAMPLES}）")
 
-Kernel_result_Gaussian = np.load(KERNEL_ROOT / "Gaussian_Kernel/Kernel_result_Gaussian.npy")
+# In[3]:
+# 条件
+n = 512
+x0 = 5.0
+seed = 32
+dx = 0.5
 
-if len(Kernel_result_Gaussian) < NUM_SAMPLES:
-    raise ValueError(
-        f"Kernel_result_Gaussian.npy の長さが不足しています: "
-        f"len={len(Kernel_result_Gaussian)}, NUM_SAMPLES={NUM_SAMPLES}. "
-        f"`Kernel設計_Gausian.py` を先に再実行してください。"
-    )
-Kernel_result_Gaussian = Kernel_result_Gaussian[:NUM_SAMPLES]
+Sin_List = []
+for i in range(NUM_SAMPLES):
+    u = np.zeros((n, n))
+    print(i)
+    for x in range(n):
+        for y in range(n):
+            y1 = 256 + 20 * np.sin(2 * np.pi * 2*x/256) - 5 + np.random.randint(-3, 3)
+            y2 = 256 + 20 * np.sin(2 * np.pi * 2*x/256) + 5 + np.random.randint(-3, 3)
+            if y1 < y <y2:
+                u[x, y] = 1
+    Sin_List.append(u)
 
-DualStage_result_TDK = []
+gp_dir = DUAL_ROOT / 'GivenPattern_DualStage'
+os.makedirs(gp_dir, exist_ok=True)
+
+file_name = 'Sin_List.npy'
+save_path = gp_dir / file_name
+
+np.save(save_path, Sin_List)
+
+# In[4]:
+Sin_List = np.load(gp_dir / "Sin_List.npy")
+
+DualStage_result_GP = []
 
 for i in range(NUM_SAMPLES):
     print(str(i)+"枚目")
@@ -57,19 +74,16 @@ for i in range(NUM_SAMPLES):
         eps=1, tau=0.25, c0=0.33, c1=0.11,
         dt=0.25, nsteps=10000,
         list_parameter=(0.007, 6, 0, 1),   # (w1, l1, w2, l2)
-        u0=Kernel_result_Gaussian[i][14], seed=32, x0=5.0,
+        u0=Sin_List[i], seed=32, x0=5.0,
         show_plot=False,
         kernel=None,   # (n, n)
         F_base=None
     )
     # af.image_u(history)
-    DualStage_result_TDK.append(history)
+    DualStage_result_GP.append(history)
     print("--------------------------------")
 
-tdk_dir = DUAL_ROOT / 'TimeDependentKernel_DualStage'
-os.makedirs(tdk_dir, exist_ok=True)
+file_name = 'DualStage_result_GP.npy'
+save_path = gp_dir / file_name
 
-file_name = 'DualStage_result_TDK.npy'
-save_path = tdk_dir / file_name
-
-np.save(save_path, DualStage_result_TDK)
+np.save(save_path, DualStage_result_GP)

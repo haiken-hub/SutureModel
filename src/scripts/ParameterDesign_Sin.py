@@ -1,4 +1,4 @@
-# Converted from notebook: 20251120_Parameter設計_Sin.ipynb
+# Converted from notebook: Notebooks/ParameterDesign_Sin.ipynb
 # Kernel: python3 - .venv
 
 
@@ -13,8 +13,8 @@ import os
 # 結果保存用のベースディレクトリ
 BASE_DIR = Path(__file__).resolve().parent
 RESULT_ROOT = BASE_DIR / "Result"
-KERNEL_ROOT = RESULT_ROOT / "Kernel設計"
-PARAM_ROOT = RESULT_ROOT / "Parameter設計"
+KERNEL_ROOT = RESULT_ROOT / "KernelDesign"
+PARAM_ROOT = RESULT_ROOT / "ParameterDesign"
 os.makedirs(KERNEL_ROOT, exist_ok=True)
 os.makedirs(PARAM_ROOT, exist_ok=True)
 
@@ -53,7 +53,7 @@ u0_initial = np.load(u0_initial_path)
 if len(u0_initial) < NUM_SAMPLES:
     raise ValueError(
         f"u0_initial_List.npy の長さが不足しています: len(u0_initial)={len(u0_initial)}, NUM_SAMPLES={NUM_SAMPLES}. "
-        f"`Kernel設計_Gausian.py` を先に NUM_SAMPLES 分再実行してください。"
+        f"`KernelDesign_Gausian.py` を先に NUM_SAMPLES 分再実行してください。"
     )
 u0_initial = u0_initial[:NUM_SAMPLES]
 

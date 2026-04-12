@@ -4,7 +4,7 @@
 
 依存: ScalingFractalTools（requirements.txt）、numpy、matplotlib
 
-出力先: Result/SutureFractal_PaperFigure/（接頭辞 20260412_mc_）
+出力先: Result/SutureFractal_PaperFigure/（接頭辞 mc_）
 
 実行例:
   python src/scripts/MesurementCriteria.py           # 全モデル一括（既定）
@@ -29,43 +29,43 @@ import ScalingFractalTools as SFT
 # 一括処理で共通（モデル名の並びを固定）
 BATCH_MODELS: list[dict[str, str]] = [
     {
-        "category": "DualStage設計",
+        "category": "DualStageDesign",
         "name": "GivenPattern_DualStage",
         "low_prefix": "GP_image",
         "skeleton_prefix": "GP_skeleton",
     },
     {
-        "category": "DualStage設計",
+        "category": "DualStageDesign",
         "name": "TimeDependentKernel_DualStage",
         "low_prefix": "TDK_image",
         "skeleton_prefix": "TDK_skeleton",
     },
     {
-        "category": "Kernel設計",
+        "category": "KernelDesign",
         "name": "Gaussian_Kernel",
         "low_prefix": "Gaussian_image",
         "skeleton_prefix": "Gaussian_skeleton",
     },
     {
-        "category": "Kernel設計",
+        "category": "KernelDesign",
         "name": "Step_Kernel",
         "low_prefix": "Step_image",
         "skeleton_prefix": "Step_skeleton",
     },
     {
-        "category": "Parameter設計",
+        "category": "ParameterDesign",
         "name": "ABS_Parameter",
         "low_prefix": "ABS_image",
         "skeleton_prefix": "ABS_skeleton",
     },
     {
-        "category": "Parameter設計",
+        "category": "ParameterDesign",
         "name": "LowPass_Parameter",
         "low_prefix": "LowPass_image",
         "skeleton_prefix": "LowPass_skeleton",
     },
     {
-        "category": "Parameter設計",
+        "category": "ParameterDesign",
         "name": "Sin_Parameter",
         "low_prefix": "Sin_image",
         "skeleton_prefix": "Sin_skeleton",
@@ -330,11 +330,11 @@ def _ensure_dirs(output_dir: Path) -> None:
 def run_gaussian_demo(result_root: Path, output_dir: Path, *, show_plot: bool = False) -> None:
     """Gaussian Kernel の Low / Skeleton 例で 2 種類の PDF を保存。"""
     img_path1 = str(
-        result_root / "Kernel設計" / "Gaussian_Kernel" / "LowImage" / "Gaussian_image_0.png"
+        result_root / "KernelDesign" / "Gaussian_Kernel" / "LowImage" / "Gaussian_image_0.png"
     )
     img_path2 = str(
         result_root
-        / "Kernel設計"
+        / "KernelDesign"
         / "Gaussian_Kernel"
         / "SkeletonizeImage"
         / "Gaussian_skeleton_0.png"
@@ -352,7 +352,7 @@ def run_gaussian_demo(result_root: Path, output_dir: Path, *, show_plot: bool = 
         label2="Skeletonized Image",
         show_plot=show_plot,
     )
-    out = output_dir / "20260412_mc_gaussian_skeletonization_effect.pdf"
+    out = output_dir / "mc_gaussian_skeletonization_effect.pdf"
     plt.figure(fig.number)
     plt.tight_layout()
     fig.savefig(out, format="pdf", bbox_inches="tight", dpi=300)
@@ -367,7 +367,7 @@ def run_gaussian_demo(result_root: Path, output_dir: Path, *, show_plot: bool = 
         label_prefix="Skeletonized",
         show_plot=show_plot,
     )
-    out_scale = output_dir / "20260412_mc_gaussian_scale_range_multirange.pdf"
+    out_scale = output_dir / "mc_gaussian_scale_range_multirange.pdf"
     plt.figure(fig.number)
     plt.tight_layout()
     fig.savefig(out_scale, format="pdf", bbox_inches="tight", dpi=300)
@@ -389,7 +389,7 @@ def run_real_image_demo(repo_root: Path, output_dir: Path, *, show_plot: bool = 
         label_prefix="Skeletonized",
         show_plot=show_plot,
     )
-    out = output_dir / "20260412_mc_real_image_scale_range_multirange.pdf"
+    out = output_dir / "mc_real_image_scale_range_multirange.pdf"
     plt.figure(fig.number)
     plt.tight_layout()
     fig.savefig(out, format="pdf", bbox_inches="tight", dpi=300)
@@ -437,7 +437,7 @@ def run_batch(result_root: Path, output_dir: Path, *, show_plot: bool = False) -
                 show_plot=show_plot,
             )
             safe = model["name"].replace("/", "_")
-            out_skel = output_dir / f"20260412_mc_skeletonization_{safe}.pdf"
+            out_skel = output_dir / f"mc_skeletonization_{safe}.pdf"
             plt.figure(fig1.number)
             plt.tight_layout()
             fig1.savefig(out_skel, format="pdf", bbox_inches="tight", dpi=300)
@@ -451,7 +451,7 @@ def run_batch(result_root: Path, output_dir: Path, *, show_plot: bool = False) -
                 label_prefix="Skeletonized",
                 show_plot=show_plot,
             )
-            out_scale = output_dir / f"20260412_mc_scale_range_{safe}.pdf"
+            out_scale = output_dir / f"mc_scale_range_{safe}.pdf"
             plt.figure(fig2.number)
             plt.tight_layout()
             fig2.savefig(out_scale, format="pdf", bbox_inches="tight", dpi=300)
