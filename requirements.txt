@@ -6,5 +6,6 @@ scikit-image
 opencv-python
 tqdm
 japanize-matplotlib
-git+https://github.com/haiken-hub/ScalingFractalTools.git
+pymupdf
+-e .
 

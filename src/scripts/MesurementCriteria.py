@@ -4,7 +4,9 @@
 
 依存: ScalingFractalTools（requirements.txt）、numpy、matplotlib
 
-出力先: Result/SutureFractal_PaperFigure/（接頭辞 mc_）
+出力先: Result/SutureFractal_PaperFigure/
+  論文用（Gaussian デモの mc_gaussian_*.pdf）はルート。
+  その他の mc_*.pdf は archive/ へ保存。
 
 実行例:
   python src/scripts/MesurementCriteria.py           # 全モデル一括（既定）
@@ -476,19 +478,21 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parents[2]
     result_root = repo_root / "Result"
     output_dir = result_root / "SutureFractal_PaperFigure"
+    archive_dir = output_dir / "archive"
     _ensure_dirs(output_dir)
+    _ensure_dirs(archive_dir)
     show_plot = False
 
     if args.mode == "gaussian":
         run_gaussian_demo(result_root, output_dir, show_plot=show_plot)
     elif args.mode == "real":
-        run_real_image_demo(repo_root, output_dir, show_plot=show_plot)
+        run_real_image_demo(repo_root, archive_dir, show_plot=show_plot)
     elif args.mode == "all":
         run_gaussian_demo(result_root, output_dir, show_plot=show_plot)
-        run_real_image_demo(repo_root, output_dir, show_plot=show_plot)
-        run_batch(result_root, output_dir, show_plot=show_plot)
+        run_real_image_demo(repo_root, archive_dir, show_plot=show_plot)
+        run_batch(result_root, archive_dir, show_plot=show_plot)
     else:
-        run_batch(result_root, output_dir, show_plot=show_plot)
+        run_batch(result_root, archive_dir, show_plot=show_plot)
 
 
 if __name__ == "__main__":

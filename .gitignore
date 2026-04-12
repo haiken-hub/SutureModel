@@ -25,6 +25,9 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Matplotlib（MPLCONFIGDIR 用ローカルキャッシュ）
+.mplconfig/
+
 # このプロジェクト: キャッシュ・ログ・仮想環境以外の生成物
 tmp/
 logs/

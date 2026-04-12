@@ -17,8 +17,6 @@ from skimage.morphology import skeletonize
 import cv2
 import os
 import ScalingFractalTools as SFT
-
-import ScalingFractalTools as SFT
 import glob
 
 import pandas as pd

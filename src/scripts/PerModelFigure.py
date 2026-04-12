@@ -12,8 +12,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-BASE_DIR = Path(__file__).resolve().parent
-RESULT_ROOT = BASE_DIR / "Result"
+from ScalingFractalTools.figure_style import FIGURE_SCALAR_CMAP
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RESULT_ROOT = REPO_ROOT / "Result"
 KERNEL_ROOT = RESULT_ROOT / "KernelDesign"
 PARAM_ROOT = RESULT_ROOT / "ParameterDesign"
 DUAL_ROOT = RESULT_ROOT / "DualStageDesign"
@@ -62,7 +64,7 @@ def main() -> None:
 
     fig, axes = plt.subplots(3, 3, figsize=(8, 8))
     for i, ax in enumerate(axes.flat):
-        ax.imshow(images[i], cmap="gray")
+        ax.imshow(images[i], cmap=FIGURE_SCALAR_CMAP)
         ax.set_title(titles[i], fontsize=10)
         ax.axis("off")
     plt.tight_layout()
