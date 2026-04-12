@@ -14,9 +14,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent
 RESULT_ROOT = BASE_DIR / "Result"
 KERNEL_ROOT = RESULT_ROOT / "Kernel設計"
-FIG_ROOT = RESULT_ROOT / "SutureFractal_PaperFigure"
 os.makedirs(KERNEL_ROOT, exist_ok=True)
-os.makedirs(FIG_ROOT, exist_ok=True)
 
 # 全サンプル数（AllLambda_PNG の PNG 枚数）
 ALL_SAMPLES = len(list((BASE_DIR / "AllLambda_PNG").glob("*.png")))
@@ -41,13 +39,6 @@ kernel_step = np.zeros((512, 512))
 for x in range(512):
     for y in range(512):
         kernel_step[x, y] = (x-512//2)**2 + (y-512//2)**2 < (13.8)**2
-
-plt.figure()
-plt.imshow(kernel_step)
-plt.axis('off')  # 画像軸を消す場合
-output_pdf_path = FIG_ROOT / '20251201_kernel_step.pdf'
-plt.savefig(output_pdf_path, bbox_inches='tight', pad_inches=0)
-plt.close()
 
 # In[3]:
 u0_initial_path = KERNEL_ROOT / 'u0_initial_List.npy'

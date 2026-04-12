@@ -1,66 +1,81 @@
-# Paper Project
+# SutureModel
 
-このリポジトリは、縫合画像関連の解析・実験スクリプトと、論文用の結果をまとめた作業ディレクトリです。
-
-## ディレクトリ構成
-
-- `src/scripts` : 実験・解析の Python スクリプト
-- `Notebooks` : ノートブック
-- `RealSutureImages` : 入力画像データ
-- `AllLambda_PNG` : 生成画像・中間画像
-- `Result` : 最終結果（図、PDF など）
-- `logs` : 実行ログ（`.log`）と終了コード（`.exit`）
-- `tmp` : キャッシュ・一時ファイル
-- `.venv` : Python 仮想環境
-
-## 全スクリプト一覧（`src/scripts`）
-
-- `src/scripts/DualStage設計_GivenPattern.py`
-- `src/scripts/DualStage設計_TimeDependentKernel.py`
-- `src/scripts/EquivalenceTest.py`
-- `src/scripts/FDMesure.py`
-- `src/scripts/ImageSave.py`
-- `src/scripts/Kernel設計_Gausian.py`
-- `src/scripts/Kernel設計_MexicanHat.py`
-- `src/scripts/Kernel設計_Step.py`
-- `src/scripts/NewAllenCahn.py`
-- `src/scripts/Parameter設計_ABS.py`
-- `src/scripts/Parameter設計_LowPass.py`
-- `src/scripts/Parameter設計_Sin.py`
-- `src/scripts/PerModelFigure.py`
-- `src/scripts/ShowImage.py`
-- `src/scripts/run_all_models.py`
+縫合画像の数値実験・フラクタル解析と、論文用の図表をまとめたリポジトリです。
 
 ## セットアップ
 
-1. 仮想環境を有効化
-2. 依存関係をインストール
-
 ```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 実行例
+`ScalingFractalTools` は `requirements.txt` からインストールされます。
 
-代表的な実行スクリプト:
+## よく使うコマンド
+
+| 目的 | コマンド |
+|------|----------|
+| モデル一括実行 | `python src/scripts/run_all_models.py` |
+| 論文 Figure 2/3（カーネル・パラメータ場） | `python src/scripts/Figure2and3.py` |
+| 測定基準図（スケルトン化・スケールレンジ） | `python src/scripts/MesurementCriteria.py`（既定は全モデル一括） |
+
+### Figure 2 / 3
 
 ```bash
-python src/scripts/run_all_models.py
+python src/scripts/Figure2and3.py
 ```
 
-個別スクリプト例:
+- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `20260412_fig23_`）
+- 元ノートブック: [Notebooks/20260412_Figure2and3.ipynb](Notebooks/20260412_Figure2and3.ipynb)
+- 補助 PNG 用の任意入力: `Result/DualStage設計/.../Sin_List.npy`、`Result/Kernel設計/Gaussian_Kernel/Kernel_result_Gaussian.npy`（無い場合は該当出力をスキップ）
+
+### 測定基準（MesurementCriteria）
 
 ```bash
-python src/scripts/FDMesure.py
-python src/scripts/ShowImage.py
+python src/scripts/MesurementCriteria.py              # 全モデル一括（batch）
+python src/scripts/MesurementCriteria.py gaussian      # Gaussian カーネルデモのみ
+python src/scripts/MesurementCriteria.py real         # 実縫合画像（2716.png）デモのみ
+python src/scripts/MesurementCriteria.py all          # gaussian → real → batch の順
 ```
+
+- 出力: `Result/SutureFractal_PaperFigure/`（接頭辞 `20260412_mc_`）。各モデルごとの PDF のみ（全モデル結合 PDF は出力しません）
+- 元ノートブック: [Notebooks/20260412_MesurementCriteria.ipynb](Notebooks/20260412_MesurementCriteria.ipynb)
+- 一括処理は `Result/<カテゴリ>/<モデル>/LowImage/` と `SkeletonizeImage/` の PNG を参照します。無い組はスキップされます。
+
+## ディレクトリ
+
+| パス | 内容 |
+|------|------|
+| `src/scripts/` | 実験・図版・測定プロット用スクリプト |
+| `Notebooks/` | Jupyter（探索・対話的な再現） |
+| `RealSutureImages/` | 入力画像 |
+| `AllLambda_PNG/` | 生成・中間 PNG |
+| `Result/` | 実験出力・図表（**Git 対象外**、`.gitignore`） |
+| `logs/` | `.log` / `.exit` |
+| `tmp/` | 一時ファイル |
+
+生成した `Result` 内の PNG を一覧する例: [Notebooks/ShowResultImages.ipynb](Notebooks/ShowResultImages.ipynb)
+
+## `src/scripts` の一覧（代表）
+
+**パイプライン**
+
+- `run_all_models.py`
+- `DualStage設計_GivenPattern.py`, `DualStage設計_TimeDependentKernel.py`
+- `Kernel設計_Step.py`, `Kernel設計_Gausian.py`, `Kernel設計_MexicanHat.py`
+- `Parameter設計_ABS.py`, `Parameter設計_Sin.py`, `Parameter設計_LowPass.py`
+- `NewAllenCahn.py`, `EquivalenceTest.py`, `FDMesure.py`
+
+**論文・測定用**
+
+- `Figure2and3.py` — Figure 2/3 相当の PNG/PDF
+- `MesurementCriteria.py` — スケルトン化・スケールレンジの PDF
+
+**その他**
+
+- `ImageSave.py`, `ShowImage.py`, `PerModelFigure.py` など
 
 ## ログ
 
-- ログファイルは `logs` に出力・保存します。
-- 実行結果の確認時は `.log` と `.exit` を併せて確認してください。
-
-## 備考
-
-- 一時ファイルやキャッシュは `tmp` 配下にまとめています。
-- 論文成果物は `Result` 配下を参照してください。
+一部の処理は `logs/` に `.log` と `.exit` を残します。失敗時は両方を確認してください。

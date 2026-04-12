@@ -30,3 +30,6 @@ tmp/
 logs/
 # Result は論文用の大容量出力（数十 GB 級）のためリポジトリに含めない
 Result/
+
+# 実縫合の元画像（ローカル保持・リポジトリには含めない）
+RealSutureImages/
